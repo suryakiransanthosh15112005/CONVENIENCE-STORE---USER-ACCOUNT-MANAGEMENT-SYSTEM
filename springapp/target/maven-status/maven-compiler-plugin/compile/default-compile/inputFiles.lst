@@ -1,1 +1,6 @@
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/SpringappApplication.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/AccountStatusLog.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Profile.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Role.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/UserAccount.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/UserRoleMapping.java
