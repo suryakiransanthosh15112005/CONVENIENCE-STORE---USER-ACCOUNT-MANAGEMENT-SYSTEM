@@ -1,6 +1,15 @@
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/SpringappApplication.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/AccountStatusLog.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Customer.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Order.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Payment.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Product.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Profile.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Role.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/UserAccount.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/UserRoleMapping.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/repository/AccountStatusLogRepo.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/repository/ProfileRepo.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/repository/RoleRepo.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/repository/UserAccountRepo.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/repository/UserRoleMappingRepo.java

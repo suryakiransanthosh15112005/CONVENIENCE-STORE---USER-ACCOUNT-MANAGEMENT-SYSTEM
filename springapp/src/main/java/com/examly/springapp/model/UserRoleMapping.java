@@ -7,8 +7,20 @@ import jakarta.persistence.Id;
 public class UserRoleMapping {
     @Id
     private int mapId;
+    
+    public UserRoleMapping(int mapId) {
+        this.mapId = mapId;
+    }
 
     public UserRoleMapping(){
         
+    }
+
+    public int getMapId() {
+        return mapId;
+    }
+
+    public void setMapId(int mapId) {
+        this.mapId = mapId;
     }
 }
