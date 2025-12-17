@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.examly.springapp.model.Role;
 
 @Repository
-public interface RoleRepo extends JpaRepository<Role,Integer>{
+public interface RoleRepo extends JpaRepository<Role,Long>{
     
 }

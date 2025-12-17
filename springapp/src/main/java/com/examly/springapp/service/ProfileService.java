@@ -1,0 +1,30 @@
+package com.examly.springapp.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.examly.springapp.model.Profile;
+import com.examly.springapp.repository.ProfileRepo;
+
+@Service
+public class ProfileService {
+    @Autowired
+    private ProfileRepo profileRepo;
+
+    public Profile create(Profile pobj){
+        return profileRepo.save(pobj);
+    }
+
+    public List<Profile> read(){
+        return profileRepo.findAll();
+    }
+
+    public Optional<Profile>getById(Integer id){
+        Optional<Profile> obj=profileRepo.findById(id);
+        return obj;
+    }
+    
+}

@@ -1,45 +1,26 @@
 package com.examly.springapp.model;
 
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class AccountStatusLog {
     @Id
-    private int loginId;
-
-    private String status;
-
-    
-
-    public AccountStatusLog(int loginId, String status) {
-        this.loginId = loginId;
-        this.status = status;
-    }
-
-
-
-    public int getLoginId() {
-        return loginId;
-    }
-
-
-
-    public void setLoginId(int loginId) {
-        this.loginId = loginId;
-    }
-
-
-
-    public String getStatus() {
-        return status;
-    }
-
-
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+    @Column(name = "old_status")
+    private String oldStatus;
+    @Column(name = "new_status")
+    private String newStatus;
+    @Column(name = "changed_at")
+    private LocalDateTime changedAt;
+    @Column(name = "changed_by")
+    private String changedBy;
 
 
 

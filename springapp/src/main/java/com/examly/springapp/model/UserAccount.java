@@ -1,76 +1,124 @@
 package com.examly.springapp.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class UserAccount {
     
     @Id
-    private int customerId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     
-    public UserAccount(int customerId, String firstName, String lastName, String email, String phone, String status) {
-        this.customerId = customerId;
-        this.firstName = firstName;
-        this.lastName = lastName;
+    @Column(unique = true)
+    private String username;
+
+    private String passwordHash;
+    private String email;
+    private String phone;
+    @Enumerated(EnumType.STRING)
+    private Status status;
+
+    public UserAccount(int id, String username, String passwordHash, String email, String phone, Status status) {
+        this.id = id;
+        this.username = username;
+        this.passwordHash = passwordHash;
         this.email = email;
         this.phone = phone;
         this.status = status;
     }
 
-    public int getCustomerId() {
-        return customerId;
+
+
+
+    public int getId() {
+        return id;
     }
 
-    public void setCustomerId(int customerId) {
-        this.customerId = customerId;
+
+
+
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public String getFirstName() {
-        return firstName;
+
+
+
+    public String getUsername() {
+        return username;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+
+
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
-    public String getLastName() {
-        return lastName;
+
+
+
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+
+
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
+
+
+
 
     public String getEmail() {
         return email;
     }
 
+
+
+
     public void setEmail(String email) {
         this.email = email;
     }
+
+
+
 
     public String getPhone() {
         return phone;
     }
 
+
+
+
     public void setPhone(String phone) {
         this.phone = phone;
     }
 
-    public String getStatus() {
+
+
+
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+
+
+
+    public void setStatus(Status status) {
         this.status = status;
     }
 
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String phone;
-    private String status;
+
+
 
     public UserAccount(){
         

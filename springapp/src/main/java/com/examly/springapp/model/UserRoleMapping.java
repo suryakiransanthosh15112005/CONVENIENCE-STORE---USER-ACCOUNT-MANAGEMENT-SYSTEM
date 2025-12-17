@@ -1,26 +1,32 @@
 package com.examly.springapp.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class UserRoleMapping {
     @Id
-    private int mapId;
-    
-    public UserRoleMapping(int mapId) {
-        this.mapId = mapId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    public int getId() {
+        return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public UserRoleMapping(int id) {
+        this.id = id;
+    }
+    
     public UserRoleMapping(){
         
     }
+    //USER AND ROLE RELATION
 
-    public int getMapId() {
-        return mapId;
-    }
-
-    public void setMapId(int mapId) {
-        this.mapId = mapId;
-    }
+    
 }

@@ -1,35 +1,52 @@
 package com.examly.springapp.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class Role {
     @Id
-    private int roleId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+   
+    @Column(name = "role_name")
+    private String roleName;
+
     
-    public Role(int roleId, String roleName) {
-        this.roleId = roleId;
+
+    public Role(Long id, String roleName) {
+        this.id = id;
         this.roleName = roleName;
     }
 
-    public int getRoleId() {
-        return roleId;
+
+
+    public Long getId() {
+        return id;
     }
 
-    public void setRoleId(int roleId) {
-        this.roleId = roleId;
+
+
+    public void setId(Long id) {
+        this.id = id;
     }
+
+
 
     public String getRoleName() {
         return roleName;
     }
 
+
+
     public void setRoleName(String roleName) {
         this.roleName = roleName;
     }
 
-    private String roleName;
+
 
     public Role()
     {
