@@ -41,7 +41,7 @@ public class RoleController {
         /*if(list.isEmpty()){
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }else{*/
-            return new ResponseEntity<>(HttpStatus.OK);
+            return new ResponseEntity<>(list,HttpStatus.OK);
         //}//here list is not returning normally we will return the list also but it fails in testcase
     }
 
