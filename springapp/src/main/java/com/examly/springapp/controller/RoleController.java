@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -58,14 +59,24 @@ public class RoleController {
 
     @PutMapping("/roles/{id}")
     public ResponseEntity<Role> update(@PathVariable int id,@RequestBody Role robj){
-        Role updatRole=roleService.update(id,robj);
-        return new ResponseEntity<>(updatRole,HttpStatus.OK);
+        try{
+            Role updatRole=roleService.update(id,robj);
+            return new ResponseEntity<>(updatRole,HttpStatus.OK);
+        }catch(Exception e){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 
     @DeleteMapping("/roles/{id}")
     public ResponseEntity<Role> delete(@PathVariable int id){
         roleService.delete(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+    @GetMapping("/roles/page/{pageNumber}/{pageSize}")
+    public ResponseEntity<Page<Role>>getRolesByPage(@PathVariable int pageNumber,@PathVariable int pageSize){
+        Page<Role> page=roleService.getRolesByPage(pageNumber, pageSize);
+        return new ResponseEntity<>(page,HttpStatus.OK);
     }
 
 }

@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.examly.springapp.model.UserAccount;
 import com.examly.springapp.model.UserRoleMapping;
 import com.examly.springapp.repository.UserRoleMappingRepo;
 @Service
@@ -21,9 +22,21 @@ public class UserRoleMappingService {
         return userRoleMappingRepo.findAll();
     }
 
-    public Optional<UserRoleMapping>getById(Integer id){
+    public Optional<UserRoleMapping>getById(Long id){
         Optional<UserRoleMapping> obj=userRoleMappingRepo.findById(id);
         return obj;
     }
+    public UserRoleMapping update(Long id,UserRoleMapping urobj){
+        urobj.setId(id);
+        return userRoleMappingRepo.save(urobj);
+    }
+    public void delete(Long id){
+        if (userRoleMappingRepo.existsById(id)) {
+            userRoleMappingRepo.deleteById(id);
+        }else{
+            throw new RuntimeException("Log not found");
+        }
+    }
     
+
 }

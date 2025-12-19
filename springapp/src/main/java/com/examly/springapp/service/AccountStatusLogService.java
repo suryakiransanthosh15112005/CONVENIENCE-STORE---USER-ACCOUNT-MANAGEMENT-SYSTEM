@@ -22,9 +22,23 @@ public class AccountStatusLogService {
         return accountStatusLogRepo.findAll();
     }
 
-    public Optional<AccountStatusLog>getById(Integer id){
+    public Optional<AccountStatusLog>getById(Long id){
         Optional <AccountStatusLog> obj=accountStatusLogRepo.findById(id);
         return obj;
     }
     //PUT and DELETE to do
+    public AccountStatusLog update(Long id,AccountStatusLog aobj){
+        aobj.setId(id);
+        return accountStatusLogRepo.save(aobj);
+    }
+    public void delete(Long id){
+        if (accountStatusLogRepo.existsById(id)) {
+            accountStatusLogRepo.deleteById(id);
+        }else{
+            throw new RuntimeException("Log not found");
+        }
+    }
+
+
+
 }

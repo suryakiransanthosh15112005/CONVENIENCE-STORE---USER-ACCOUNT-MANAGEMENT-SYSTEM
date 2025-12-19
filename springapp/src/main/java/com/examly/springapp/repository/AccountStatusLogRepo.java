@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.examly.springapp.model.AccountStatusLog;
 
 @Repository
-public interface AccountStatusLogRepo extends JpaRepository<AccountStatusLog,Integer>{
+public interface AccountStatusLogRepo extends JpaRepository<AccountStatusLog,Long>{
     
 }

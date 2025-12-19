@@ -6,9 +6,11 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -44,7 +46,7 @@ public class AccountStatusLogController {
     }
 
     @GetMapping("/logs/{id}")
-    public ResponseEntity<AccountStatusLog> getData(@PathVariable int id){
+    public ResponseEntity<AccountStatusLog> getData(@PathVariable Long id){
         Optional<AccountStatusLog> obj=accountStatusLogService.getById(id);
         if (obj.isPresent()) {
             return new ResponseEntity<>(obj.get(),HttpStatus.OK);
@@ -54,4 +56,19 @@ public class AccountStatusLogController {
         }
     }
     //PUT and DELETE to do
+    @PutMapping("/logs/{id}")
+    public ResponseEntity<AccountStatusLog> update(@PathVariable Long id,@RequestBody AccountStatusLog aobj){
+        try{
+            AccountStatusLog updatedAccountStatusLog=accountStatusLogService.update(id,aobj);
+            return new ResponseEntity<>(updatedAccountStatusLog,HttpStatus.OK);
+        }catch(Exception e){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @DeleteMapping("/logs/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id){
+        accountStatusLogService.delete(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }

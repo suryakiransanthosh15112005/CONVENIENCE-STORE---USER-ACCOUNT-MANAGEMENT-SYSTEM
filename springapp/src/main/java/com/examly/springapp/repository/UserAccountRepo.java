@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.examly.springapp.model.UserAccount;
 
 @Repository
-public interface UserAccountRepo extends JpaRepository<UserAccount,Integer>{
+public interface UserAccountRepo extends JpaRepository<UserAccount,Long>{
     
 }

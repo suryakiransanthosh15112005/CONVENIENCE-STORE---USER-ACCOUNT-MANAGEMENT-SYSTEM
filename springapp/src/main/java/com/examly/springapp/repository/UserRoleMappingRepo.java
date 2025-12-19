@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.examly.springapp.model.UserRoleMapping;
 
 @Repository
-public interface UserRoleMappingRepo extends JpaRepository<UserRoleMapping,Integer>{
+public interface UserRoleMappingRepo extends JpaRepository<UserRoleMapping,Long>{
     
 }

@@ -13,7 +13,7 @@ public class UserAccount {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     
     @Column(unique = true)
     private String username;
@@ -24,7 +24,7 @@ public class UserAccount {
     @Enumerated(EnumType.STRING)
     private Status status;
 
-    public UserAccount(int id, String username, String passwordHash, String email, String phone, Status status) {
+    public UserAccount(Long id, String username, String passwordHash, String email, String phone, Status status) {
         this.id = id;
         this.username = username;
         this.passwordHash = passwordHash;
@@ -36,14 +36,14 @@ public class UserAccount {
 
 
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
 
 
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

@@ -1,64 +1,33 @@
 -------------------------------------------------------------------------------
 Test set: com.examly.springapp.SpringappApplicationTests
 -------------------------------------------------------------------------------
-Tests run: 79, Failures: 18, Errors: 0, Skipped: 0, Time elapsed: 5.434 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageNumberApplied  Time elapsed: 0.019 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<404>
-	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageNumberApplied(SpringappApplicationTests.java:689)
-
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageSizeApplied  Time elapsed: 0.007 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<404>
-	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageSizeApplied(SpringappApplicationTests.java:698)
-
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_SortingPresent  Time elapsed: 0.005 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<404>
-	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_SortingPresent(SpringappApplicationTests.java:707)
-
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_ContentArrayExists  Time elapsed: 0.006 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<404>
-	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_ContentArrayExists(SpringappApplicationTests.java:717)
-
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalElementsExists  Time elapsed: 0.004 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<404>
-	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalElementsExists(SpringappApplicationTests.java:726)
-
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalPagesExists  Time elapsed: 0.005 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<404>
-	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalPagesExists(SpringappApplicationTests.java:735)
-
-com.examly.springapp.SpringappApplicationTests.Day10_testCreateUser  Time elapsed: 0.023 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<201>
-	at com.examly.springapp.SpringappApplicationTests.Day10_testCreateUser(SpringappApplicationTests.java:757)
-
-com.examly.springapp.SpringappApplicationTests.Day10_testUpdateProfile  Time elapsed: 0.005 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<405>
-	at com.examly.springapp.SpringappApplicationTests.Day10_testUpdateProfile(SpringappApplicationTests.java:818)
-
-com.examly.springapp.SpringappApplicationTests.Day10_testUpdateUserRoleMapping  Time elapsed: 0.004 s  <<< FAILURE!
-java.lang.AssertionError: Status expected:<200> but was:<405>
-	at com.examly.springapp.SpringappApplicationTests.Day10_testUpdateUserRoleMapping(SpringappApplicationTests.java:875)
+Tests run: 79, Failures: 10, Errors: 0, Skipped: 0, Time elapsed: 5.458 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
+com.examly.springapp.SpringappApplicationTests.Day10_testUpdateUserRoleMapping  Time elapsed: 0.01 s  <<< FAILURE!
+java.lang.AssertionError: No value at JSON path "$.user.id"
+	at com.examly.springapp.SpringappApplicationTests.Day10_testUpdateUserRoleMapping(SpringappApplicationTests.java:877)
+Caused by: com.jayway.jsonpath.PathNotFoundException: Missing property in path $['user']
 
 com.examly.springapp.SpringappApplicationTests.Day11_testGetUserRoleMappingsByUserId  Time elapsed: 0.009 s  <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at com.examly.springapp.SpringappApplicationTests.Day11_testGetUserRoleMappingsByUserId(SpringappApplicationTests.java:889)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetUserRoleMappingByUserIdAndRoleId  Time elapsed: 0.006 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day12_testGetUserRoleMappingByUserIdAndRoleId  Time elapsed: 0.005 s  <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserRoleMappingByUserIdAndRoleId(SpringappApplicationTests.java:899)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetUserRoleMappingByUserId_NotFound  Time elapsed: 0.004 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day12_testGetUserRoleMappingByUserId_NotFound  Time elapsed: 0.005 s  <<< FAILURE!
 java.lang.AssertionError: Status expected:<204> but was:<404>
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserRoleMappingByUserId_NotFound(SpringappApplicationTests.java:908)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetProfileByName  Time elapsed: 0.007 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day12_testGetProfileByName  Time elapsed: 0.005 s  <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetProfileByName(SpringappApplicationTests.java:917)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetProfilesByNameAndAddress  Time elapsed: 0.02 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day12_testGetProfilesByNameAndAddress  Time elapsed: 0.004 s  <<< FAILURE!
 java.lang.AssertionError: Status expected:<200> but was:<404>
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetProfilesByNameAndAddress(SpringappApplicationTests.java:938)
 
-com.examly.springapp.SpringappApplicationTests.Day13_test_exception_Directory_Exists  Time elapsed: 0.005 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day13_test_exception_Directory_Exists  Time elapsed: 0.018 s  <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at com.examly.springapp.SpringappApplicationTests.Day13_test_exception_Directory_Exists(SpringappApplicationTests.java:955)
 
@@ -66,11 +35,11 @@ com.examly.springapp.SpringappApplicationTests.Day13_test_GlobalExceptionHandler
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at com.examly.springapp.SpringappApplicationTests.Day13_test_GlobalExceptionHandler_File_Exists(SpringappApplicationTests.java:961)
 
-com.examly.springapp.SpringappApplicationTests.Day14_test_configuration_Directory_Exists  Time elapsed: 0.002 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day14_test_configuration_Directory_Exists  Time elapsed: 0.003 s  <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at com.examly.springapp.SpringappApplicationTests.Day14_test_configuration_Directory_Exists(SpringappApplicationTests.java:968)
 
-com.examly.springapp.SpringappApplicationTests.Day15_testAOPLogFileExists  Time elapsed: 0.002 s  <<< FAILURE!
+com.examly.springapp.SpringappApplicationTests.Day15_testAOPLogFileExists  Time elapsed: 0.003 s  <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
 	at com.examly.springapp.SpringappApplicationTests.Day15_testAOPLogFileExists(SpringappApplicationTests.java:975)
 
