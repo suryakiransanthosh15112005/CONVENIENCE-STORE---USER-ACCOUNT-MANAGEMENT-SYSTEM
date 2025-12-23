@@ -55,7 +55,6 @@ public class AccountStatusLogController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
-    //PUT and DELETE to do
     @PutMapping("/logs/{id}")
     public ResponseEntity<AccountStatusLog> update(@PathVariable Long id,@RequestBody AccountStatusLog aobj){
         try{

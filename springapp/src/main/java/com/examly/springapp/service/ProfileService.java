@@ -2,12 +2,14 @@ package com.examly.springapp.service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.jar.Attributes.Name;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.AccountStatusLog;
 import com.examly.springapp.model.Profile;
+import com.examly.springapp.model.UserRoleMapping;
 import com.examly.springapp.repository.ProfileRepo;
 
 @Service
@@ -39,5 +41,11 @@ public class ProfileService {
             throw new RuntimeException("Log not found");
         }
     }
-    
+    public List<Profile> getByFirstName(String firstName) {
+    return profileRepo.findByFirstName(firstName);
+    }
+    public List<Profile> getByFirstNameAndAddress(String firstName,String address) {
+        return profileRepo.findByFirstNameAndAddress(firstName,address);
+    }
+
 }

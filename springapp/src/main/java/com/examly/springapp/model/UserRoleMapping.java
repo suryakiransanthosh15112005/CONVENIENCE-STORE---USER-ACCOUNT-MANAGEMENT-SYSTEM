@@ -53,7 +53,7 @@ public class UserRoleMapping {
     public UserRoleMapping(){
         
     }
-    //USER AND ROLE RELATION
+    
 
     
 }

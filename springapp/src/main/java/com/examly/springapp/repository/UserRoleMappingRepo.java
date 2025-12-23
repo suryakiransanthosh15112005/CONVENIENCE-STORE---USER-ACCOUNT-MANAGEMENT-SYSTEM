@@ -1,6 +1,10 @@
 package com.examly.springapp.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.examly.springapp.model.UserRoleMapping;
@@ -8,4 +12,12 @@ import com.examly.springapp.model.UserRoleMapping;
 @Repository
 public interface UserRoleMappingRepo extends JpaRepository<UserRoleMapping,Long>{
     
+  
+  @Query("SELECT u FROM UserRoleMapping u WHERE u.user.id = :userId")
+  public List<UserRoleMapping> findByUserId(Long userId);
+
+  @Query("SELECT u FROM UserRoleMapping u WHERE u.user.id=:userId AND u.role.id=:roleId")
+  public Optional<UserRoleMapping> findByUserIdAndRoleId(Long userId,Long roleId);
 }
+
+

@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 
 @Entity
 public class Profile {
@@ -24,6 +26,10 @@ public class Profile {
     private LocalDate dob;
 
     private String gender;
+
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private UserAccount user;
 
     
     public Profile(Long id, String firstName, String lastName, String address, LocalDate dob, String gender) {

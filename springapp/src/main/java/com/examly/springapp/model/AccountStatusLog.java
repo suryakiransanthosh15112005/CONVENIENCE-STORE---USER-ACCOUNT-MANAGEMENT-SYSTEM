@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class AccountStatusLog {
@@ -22,7 +24,9 @@ public class AccountStatusLog {
     @Column(name = "changed_by")
     private String changedBy;
     
-
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private UserAccount user;
 
     public AccountStatusLog(Long id, String oldStatus, String newStatus, LocalDateTime changedAt, String changedBy) {
         this.id = id;

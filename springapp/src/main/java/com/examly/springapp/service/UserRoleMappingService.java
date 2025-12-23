@@ -37,6 +37,11 @@ public class UserRoleMappingService {
             throw new RuntimeException("Log not found");
         }
     }
+    public List<UserRoleMapping> getByUserId(Long userId) {
+    return userRoleMappingRepo.findByUserId(userId);
+    }
+    public Optional<UserRoleMapping> getByUserIdAndRoleId(Long userId,Long roleId){
+        return userRoleMappingRepo.findByUserIdAndRoleId(userId, roleId);
+    }
     
-
 }

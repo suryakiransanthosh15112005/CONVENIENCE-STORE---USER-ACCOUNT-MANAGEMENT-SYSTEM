@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.examly.springapp.model.AccountStatusLog;
 import com.examly.springapp.model.Profile;
+import com.examly.springapp.model.UserRoleMapping;
 import com.examly.springapp.service.ProfileService;
 
 @RestController
@@ -72,7 +73,25 @@ public class ProfileController {
         profileService.delete(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
-    //get profiles by firstname
-    //get profiles by firstname and address
+    @GetMapping("/profiles/name/{firstName}")
+    public ResponseEntity<List<Profile>> getByProfileName(@PathVariable String firstName) {
 
+    List<Profile> list = profileService.getByFirstName(firstName);
+
+    if (list.isEmpty()) {
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+    return new ResponseEntity<>(list, HttpStatus.OK);
+    }
+    @GetMapping("/profiles/search/{firstName}/{address}")
+    public ResponseEntity<List<Profile>> getProfilesByNameAndAddress(@PathVariable String firstName,@PathVariable String address) {
+    List<Profile> list =profileService.getByFirstNameAndAddress(firstName, address);
+    if (list.isEmpty()) {
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+    else{
+        return new ResponseEntity<>(list,HttpStatus.OK);
+    }
+
+}
 }

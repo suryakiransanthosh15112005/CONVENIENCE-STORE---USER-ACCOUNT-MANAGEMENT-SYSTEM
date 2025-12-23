@@ -70,6 +70,25 @@ public class UserRoleMappingController {
         userRoleMappingService.delete(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
+    @GetMapping("/userRoleMappings/user/{userId}")
+    public ResponseEntity<List<UserRoleMapping>> getByUserId(@PathVariable Long userId) {
 
+    List<UserRoleMapping> list = userRoleMappingService.getByUserId(userId);
+
+    if (list.isEmpty()) {
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+    return new ResponseEntity<>(list, HttpStatus.OK);
+    }
+    @GetMapping("/userRoleMappings/user/{userId}/role/{roleId}")
+    public ResponseEntity<UserRoleMapping> getByUserIdAndRoleId(@PathVariable Long userId,@PathVariable Long roleId) {
+    Optional<UserRoleMapping> obj =userRoleMappingService.getByUserIdAndRoleId(userId, roleId);
+    if (obj.isPresent()) {
+        return new ResponseEntity<>(obj.get(), HttpStatus.OK);
+    }
+    else{
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+    }
 
 }
