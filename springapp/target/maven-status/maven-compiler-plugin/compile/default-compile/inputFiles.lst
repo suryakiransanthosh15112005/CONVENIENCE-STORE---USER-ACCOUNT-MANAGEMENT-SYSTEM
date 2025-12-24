@@ -4,6 +4,7 @@
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/RoleController.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/UserAccountController.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/controller/UserRoleMappingController.java
+/home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/exception/GlobalExceptionHandler.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/AccountStatusLog.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Customer.java
 /home/coder/project/workspace/springapp/src/main/java/com/examly/springapp/model/Order.java
